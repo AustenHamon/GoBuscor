@@ -16,6 +16,14 @@ class AppTheme {
   static const Color statusLater = Color(0xFF6C6C8A);
   static const Color statusDeparted = Color(0xFF4A4A6A);
 
+//light theme colors
+  static const Color lightSurface = Color(0xFFF5F5F5);
+
+  // light theme text colors
+  static const Color lightTextPrimary = Colors.black;
+
+
+
   static ThemeData get dark {
     return ThemeData(
       useMaterial3: true,
@@ -54,4 +62,6 @@ class AppTheme {
       ),
     );
   }
+
+  static ThemeData? get lightTheme => null;
 }

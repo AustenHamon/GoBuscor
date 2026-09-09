@@ -47,6 +47,8 @@ class BusTripCard extends StatelessWidget {
         return Icons.route_rounded;
       case RouteType.matsuluToBarberton:
         return Icons.forest_rounded;
+      case RouteType.umpToMatsulu:
+        return Icons.forest_rounded;
     }
   }
 
@@ -86,13 +88,17 @@ class BusTripCard extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: statusColor.withOpacity(0.15),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                          color: statusColor.withOpacity(0.5), width: 1),
+                        color: statusColor.withOpacity(0.5),
+                        width: 1,
+                      ),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -122,7 +128,9 @@ class BusTripCard extends StatelessWidget {
                   if (trip.tripCost > 0)
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 4),
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: AppTheme.surfaceCardLight,
                         borderRadius: BorderRadius.circular(20),
@@ -145,8 +153,11 @@ class BusTripCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Icon(_routeIcon(trip.route),
-                      color: statusColor.withOpacity(0.7), size: 20),
+                  Icon(
+                    _routeIcon(trip.route),
+                    color: statusColor.withOpacity(0.7),
+                    size: 20,
+                  ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -168,7 +179,7 @@ class BusTripCard extends StatelessWidget {
               Row(
                 children: [
                   _TimeBlock(
-                    label: 'DEPARTS',
+                    label: 'AVAILABLE FROM',
                     time: trip.formattedDeparture,
                     color: statusColor,
                   ),
@@ -190,8 +201,7 @@ class BusTripCard extends StatelessWidget {
                             (i) => Container(
                               width: 8,
                               height: 1.5,
-                              margin:
-                                  const EdgeInsets.symmetric(horizontal: 1),
+                              margin: const EdgeInsets.symmetric(horizontal: 1),
                               color: i == 4
                                   ? statusColor
                                   : AppTheme.textSecondary.withOpacity(0.4),
@@ -202,7 +212,7 @@ class BusTripCard extends StatelessWidget {
                     ),
                   ),
                   _TimeBlock(
-                    label: 'ARRIVES',
+                    label: 'DEPARTS',
                     time: trip.formattedArrival,
                     color: AppTheme.textSecondary,
                   ),
@@ -223,16 +233,21 @@ class BusTripCard extends StatelessWidget {
               if (trip.note != null) ...[
                 const SizedBox(height: 10),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: AppTheme.surfaceCardLight,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.info_outline_rounded,
-                          size: 13, color: AppTheme.textSecondary),
+                      Icon(
+                        Icons.info_outline_rounded,
+                        size: 13,
+                        color: AppTheme.textSecondary,
+                      ),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
@@ -260,8 +275,11 @@ class _TimeBlock extends StatelessWidget {
   final String time;
   final Color color;
 
-  const _TimeBlock(
-      {required this.label, required this.time, required this.color});
+  const _TimeBlock({
+    required this.label,
+    required this.time,
+    required this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
