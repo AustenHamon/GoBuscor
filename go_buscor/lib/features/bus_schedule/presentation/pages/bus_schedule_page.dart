@@ -41,7 +41,7 @@ class BusSchedulePage extends StatelessWidget {
                       size: 17, color: Colors.black),
                 ),
                 const SizedBox(width: 10),
-                const Text('GO BUSCOR'),
+                const Text('GO BUSCOR',),
               ],
             ),
             actions: [

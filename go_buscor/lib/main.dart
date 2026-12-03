@@ -33,7 +33,10 @@ class GoBuscorApp extends StatelessWidget {
       )..add(const LoadSchedule()),
       child: MaterialApp(
         title: 'Go Buscor',
-        theme: AppTheme.dark,
+        darkTheme: AppTheme.dark,
+        themeMode: ThemeMode.system,
+        theme: AppTheme.lightTheme,
+
         debugShowCheckedModeBanner: false,
         home: BusSchedulePage(),
       ),

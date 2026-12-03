@@ -10,6 +10,7 @@ enum RouteType {
   matsuluToBarberton,
   malelaneToMatsulu,
   nelspruitToMalelane,
+  umpToMatsulu,
 }
 
 class BusTrip extends Equatable {
@@ -57,7 +58,7 @@ class BusTrip extends Equatable {
       'Thursday',
       'Friday',
       'Saturday',
-      'Sunday'
+      'Sunday',
     ];
     final today = dayNames[now.weekday];
     return daysOfWeek.contains(today);

@@ -7,7 +7,7 @@ class BusScheduleDataSource {
     'Tuesday',
     'Wednesday',
     'Thursday',
-    'Friday'
+    'Friday',
   ];
 
   static const _allDays = [
@@ -17,18 +17,23 @@ class BusScheduleDataSource {
     'Thursday',
     'Friday',
     'Saturday',
-    'Sunday'
+    'Sunday',
+  ];
+
+  static const _weekends = [
+    'Saturday',
+    'Sunday',
   ];
 
   List<BusTrip> getAllTrips(DateTime referenceDate) {
     // Use reference date to build DateTime objects for today's schedule
     DateTime t(int hour, int minute) => DateTime(
-          referenceDate.year,
-          referenceDate.month,
-          referenceDate.day,
-          hour,
-          minute,
-        );
+      referenceDate.year,
+      referenceDate.month,
+      referenceDate.day,
+      hour,
+      minute,
+    );
 
     return [
       // ── Nelspruit → Matsulu (Mon-Fri, R27) ──────────────────────────
@@ -39,7 +44,7 @@ class BusScheduleDataSource {
         destination: 'Matsulu',
         departureTime: t(10, 15),
         arrivalTime: t(10, 35),
-        tripCost: 27,
+        tripCost: 29,
         note: 'Arrives Matsebula Terminal ~10:00, departs 10:15',
         daysOfWeek: _weekdays,
       ),
@@ -50,7 +55,7 @@ class BusScheduleDataSource {
         destination: 'Matsulu',
         departureTime: t(11, 40),
         arrivalTime: t(12, 00),
-        tripCost: 27,
+        tripCost: 29,
         note: 'Exchange at Chillax',
         daysOfWeek: _weekdays,
       ),
@@ -61,7 +66,7 @@ class BusScheduleDataSource {
         destination: 'Matsulu',
         departureTime: t(12, 40),
         arrivalTime: t(13, 15),
-        tripCost: 27,
+        tripCost: 29,
         daysOfWeek: _weekdays,
       ),
       BusTrip(
@@ -71,7 +76,7 @@ class BusScheduleDataSource {
         destination: 'Matsulu',
         departureTime: t(14, 40),
         arrivalTime: t(15, 00),
-        tripCost: 27,
+        tripCost: 29,
         daysOfWeek: _weekdays,
       ),
       BusTrip(
@@ -81,7 +86,7 @@ class BusScheduleDataSource {
         destination: 'Matsulu',
         departureTime: t(16, 05),
         arrivalTime: t(16, 38),
-        tripCost: 27,
+        tripCost: 29,
         daysOfWeek: _weekdays,
       ),
       BusTrip(
@@ -91,7 +96,7 @@ class BusScheduleDataSource {
         destination: 'Matsulu',
         departureTime: t(16, 59),
         arrivalTime: t(17, 15),
-        tripCost: 27,
+        tripCost: 29,
         daysOfWeek: _weekdays,
       ),
       BusTrip(
@@ -101,7 +106,7 @@ class BusScheduleDataSource {
         destination: 'Matsulu',
         departureTime: t(19, 40),
         arrivalTime: t(20, 00),
-        tripCost: 27,
+        tripCost: 29,
         daysOfWeek: _weekdays,
       ),
 
@@ -113,7 +118,7 @@ class BusScheduleDataSource {
         destination: 'Riverside',
         departureTime: t(5, 40),
         arrivalTime: t(6, 10),
-        tripCost: 27,
+        tripCost: 29,
         daysOfWeek: _weekdays,
       ),
       BusTrip(
@@ -123,7 +128,7 @@ class BusScheduleDataSource {
         destination: 'Nelspruit',
         departureTime: t(6, 40),
         arrivalTime: t(7, 15),
-        tripCost: 27,
+        tripCost: 29,
         daysOfWeek: _weekdays,
       ),
       BusTrip(
@@ -133,7 +138,7 @@ class BusScheduleDataSource {
         destination: 'Nelspruit',
         departureTime: t(7, 40),
         arrivalTime: t(8, 00),
-        tripCost: 27,
+        tripCost: 29,
         daysOfWeek: _weekdays,
       ),
       BusTrip(
@@ -143,7 +148,7 @@ class BusScheduleDataSource {
         destination: 'Nelspruit',
         departureTime: t(10, 20),
         arrivalTime: t(11, 45),
-        tripCost: 27,
+        tripCost: 29,
         note: 'Ride Malelane – exchange at Chillax',
         daysOfWeek: _weekdays,
       ),
@@ -154,7 +159,7 @@ class BusScheduleDataSource {
         destination: 'Nelspruit',
         departureTime: t(13, 45),
         arrivalTime: t(14, 00),
-        tripCost: 27,
+        tripCost: 29,
         note: 'Ride Malelane – exchange at Chillax',
         daysOfWeek: _weekdays,
       ),
@@ -201,6 +206,18 @@ class BusScheduleDataSource {
         destination: 'Matsulu',
         departureTime: t(13, 40),
         arrivalTime: t(14, 00),
+        tripCost: 0,
+        daysOfWeek: _allDays,
+      ),
+
+      // ── Ump → Matsulu ───────────────────────────────────────────────
+      BusTrip(
+        id: 'umpm_1',
+        route: RouteType.umpToMatsulu,
+        origin: 'Ump',
+        destination: 'Matsulu',
+        departureTime: t(6, 00),
+        arrivalTime: t(6, 30),
         tripCost: 0,
         daysOfWeek: _allDays,
       ),

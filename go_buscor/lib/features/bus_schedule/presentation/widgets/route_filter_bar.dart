@@ -21,6 +21,7 @@ class RouteFilterBar extends StatelessWidget {
     (RouteType.malelaneToMatsulu, 'MAL → MAT', Icons.north_west_rounded),
     (RouteType.nelspruitToMalelane, 'NEL → MAL', Icons.arrow_forward_rounded),
     (RouteType.matsuluToBarberton, 'MAT → BAR', Icons.forest_rounded),
+    (RouteType.umpToMatsulu, 'UMP → MAT', Icons.forest_rounded),
   ];
 
   @override
